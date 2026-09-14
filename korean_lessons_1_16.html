@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Korean Level 4 — Lessons 1–16</title>
+<style>
+*{box-sizing:border-box}:root{--ink:#172033;--muted:#687086;--paper:#fff;--line:#e3e7ef;--blue:#2459d3;--violet:#6d4aff;--mint:#16a085}body{font-family:Inter,"Noto Sans KR",Arial,sans-serif;margin:0;background:linear-gradient(135deg,#eef4ff 0,#fafbff 46%,#f2f9f7 100%);color:var(--ink);line-height:1.55}.container{max-width:1280px;margin:auto;padding:24px 16px 48px}.hero{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;padding:34px;border-radius:26px;background:linear-gradient(130deg,#111a33,#21366d 62%,#315fa2);color:#fff;box-shadow:0 24px 70px rgba(38,67,130,.2)}h1{margin:0 0 6px;font-size:clamp(2rem,5vw,3.7rem);line-height:1.04;letter-spacing:-.045em}.eyebrow{color:#9fc0ff;font-weight:800;letter-spacing:.13em;text-transform:uppercase;font-size:.78rem}.muted{color:var(--muted)}.hero .muted{color:#cbd7f8;max-width:650px;margin-bottom:0}.hero-stat{min-width:180px;padding:18px 22px;border:1px solid rgba(255,255,255,.2);border-radius:18px;background:rgba(255,255,255,.09);backdrop-filter:blur(10px)}.hero-stat strong{display:block;font-size:2rem}.lesson-nav{display:grid;grid-template-columns:repeat(8,minmax(100px,1fr));gap:9px;margin:20px 0 16px}.lesson-nav button,.controls button,select{border:1px solid #d1d5db;background:#fff;padding:10px 14px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer}.lesson-nav button.active{background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(55,75,202,.22)}.card,.quizBox{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 40px rgba(24,42,86,.08)}.card{padding:22px}h2{margin-top:34px}.card h2{margin:0}.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 0 4px}.search{flex:1;min-width:240px;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:1rem;outline:none}.search:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(36,89,211,.12)}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:14px}th,td{border:1px solid #d1d5db;padding:12px 10px;text-align:left;vertical-align:top;word-wrap:break-word}th{background:#f3f4f6}.no{width:70px}.ko{width:235px}.en{width:auto}.korean{font-size:16px;font-weight:700}.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}.quizBox{padding:12px 16px}.q{padding:14px 4px;border-bottom:1px dashed #d1d5db}.q:last-child{border:0}.opts{margin-top:8px;display:grid;gap:7px}.pill{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#eef2ff;font-size:12px;color:#3730a3}.result{margin-top:12px;padding:12px;border-radius:10px;background:#f3f4f6;display:none}.ok{background:#ecfdf5}.bad{background:#fef2f2}.small{font-size:13px}@media(max-width:760px){.container{padding:16px 10px 36px}.hero{grid-template-columns:1fr;padding:25px}.lesson-nav{display:flex;overflow-x:auto;flex-wrap:nowrap;padding-bottom:8px}.lesson-nav button{flex:0 0 auto}th,td{padding:10px 8px;font-size:13px}.no{width:55px}.ko{width:190px}.en{width:230px}}
+</style>
+</head>
+<body><main class="container">
+<header class="hero"><div><div class="eyebrow">Korean Level 4</div><h1>Lessons 1–16 Study Hub</h1><p class="muted">Review practical Korean vocabulary, understand each meaning, and test yourself with a fresh bilingual quiz.</p></div><div class="hero-stat"><span>Course collection</span><strong>16 lessons</strong><span id="total">— words</span></div></header>
+<nav class="lesson-nav" aria-label="Lessons"><button data-key="1" class="active">Lesson 1</button><button data-key="2">Lesson 2</button><button data-key="3">Lesson 3</button><button data-key="4">Lesson 4</button><button data-key="5">Lesson 5</button><button data-key="6">Lesson 6</button><button data-key="7">Lesson 7</button><button data-key="8">Lesson 8</button><button data-key="9">Lesson 9</button><button data-key="10">Lesson 10</button><button data-key="11">Lesson 11</button><button data-key="12">Lesson 12</button><button data-key="13">Lesson 13</button><button data-key="14">Lesson 14</button><button data-key="15">Lesson 15</button><button data-key="16">Lesson 16</button><button data-key="all">All lessons</button></nav>
+<section class="card"><h2 id="title">Lesson 1 — Vocabulary</h2><div class="toolbar"><p id="count" class="muted"></p><input id="search" class="search" type="search" placeholder="Search Korean, English, or examples…" aria-label="Search vocabulary"></div><div class="table-wrap"><table><thead><tr><th class="no">No.</th><th class="ko">Korean</th><th>English Translation</th></tr></thead><tbody id="body"></tbody></table></div></section>
+<h2>Vocabulary Quiz (MCQ)</h2><div class="controls"><label>Number of questions: <select id="amount"><option value="10">10 (Random)</option><option value="20" selected>20 (Random)</option><option value="30">30 (Random)</option><option value="all">All words in selected lesson</option></select></label><button id="new">New Quiz</button><button id="submit">Submit</button></div><div id="quiz" class="quizBox"></div><div id="score" class="result"></div>
+</main>
+<script>
+const makeLesson=raw=>raw.trim().split("\n").filter(Boolean).map(line=>{const split=line.indexOf("|");return{ko:line.slice(0,split),en:line.slice(split+1)}});
+const L1=makeLesson(`
+부푼 꿈|big dreams / high hopes
+설레다|to be excited / thrilled
+뭐든 다 할 수 있을 것 같다|to feel like one can do anything
+해내다|to accomplish / pull off
+자신이 있다|to be confident
+향수병|homesickness
+그립다|to miss / long for
+여기저기 뛰어다니다|to run around here and there
+신기하다|to be fascinating / amazing
+답답하다|to feel frustrated / stifled
+낯설다|to be unfamiliar
+적응하다|to adapt
+주변을 돌아보다|to look around / reflect on one's surroundings
+여유|leisure / composure / spare time
+서투르다|to be unskilled / clumsy
+오해를 받다|to be misunderstood
+노하우|know-how / practical tips
+편견|prejudice / bias
+자리를 잡다|to settle down / become established
+초청하다|to invite
+환경|environment / surroundings
+다행히|fortunately
+머리를 감다|to wash one's hair
+앞만 보고 달리다|to keep pushing forward without looking around
+챙겨 먹다|to make sure to eat / take care to eat
+어리다|to be young
+향상되다|to improve / be enhanced
+수요|demand
+승진|promotion
+긍정적이다|to be positive
+사업|business
+수익|profit / earnings
+즐기다|to enjoy
+고생 끝에 낙이 오다|after hardship comes happiness
+회상|recollection / reminiscence
+엊그제|the other day / just recently
+꾸준히|steadily / consistently
+고진감래|sweetness after bitterness / joy after hardship
+옛말|old saying / proverb
+지름길|shortcut
+제2의 고향|second hometown
+봄날|spring day / happy days
+기대감|sense of expectation / anticipation
+외로움|loneliness
+호기심|curiosity
+자신감|self-confidence
+생소함|unfamiliarity / strangeness
+체험 수기|personal experience essay / memoir
+번역자|translator
+계기|occasion / opportunity / turning point
+이주|migration / relocation
+마음을 먹다|to make up one's mind
+기초|basics / foundation
+꽤|quite / fairly
+적성에 맞다|to suit one's aptitude
+겁이 나다|to be scared
+어쩌면|perhaps / maybe
+당연하다|to be natural / obvious
+다가서다|to approach / draw near
+상황|situation
+기회를 잡다|to seize an opportunity
+`);
+const L2=makeLesson(`
+대가족|extended family / large family
+핵가족|nuclear family
+부모님을 모시다|to live with / care for one's parents
+세대|generation
+유대가 깊다|to have strong bonds
+분가하다|to set up a separate household
+가사를 분담하다|to share household chores
+존중|respect
+다문화 가족|multicultural family
+맞벌이 부부|dual-income couple
+1인 가구|single-person household
+한 부모 가족|single-parent family
+주말부부|weekend couple
+독거노인|elderly person living alone
+국제결혼|international marriage
+아이를 낳다|to have / give birth to a child
+입양하다|to adopt
+독립하다|to become independent
+혼자 살다|to live alone
+재혼하다|to remarry
+중시하다|to value / place importance on
+증가하다|to increase
+전업|full-time occupation / full-time homemaking
+전망|outlook / prospect
+(수업에) 빠지다|to miss / be absent from class
+복지|welfare
+지방|region / province / countryside
+식구|family member / household member
+육아 휴직을 내다|to take parental leave
+평등하다|to be equal
+경제적인 부담|financial burden
+자세|attitude / posture
+말씨|way of speaking / speech
+혼인율|marriage rate
+역대|all-time / in history
+최저|lowest / minimum
+감소하다|to decrease
+연령|age / age group
+이혼율|divorce rate
+가치관|values / view of life
+변화하다|to change
+경제 활동|economic activity
+연속|consecutive / continuous
+노후|old age / later life
+평균 수명|average life expectancy
+매출|sales / revenue
+쑥쑥|rapidly / steadily growing
+시행하다|to implement / enforce
+동행|accompanying / companion
+쌍|pair / couple
+사물 인터넷(IoT)|Internet of Things (IoT)
+감지되다|to be detected
+싱글족|single-person lifestyle group / singles
+불가피|unavoidable / inevitable
+목숨을 구하다|to save a life
+외벌이|single-income household
+차지하다|to account for / occupy
+고령화|population aging
+꼽다|to choose / cite as
+등장하다|to appear / emerge
+생활품|daily necessities / household goods
+규모|scale / size
+전통적|traditional
+정책|policy
+개선하다|to improve
+주거|housing / residence
+지원|support / assistance
+세심하다|to be attentive / considerate
+시급하다|to be urgent
+`);
+const L3=makeLesson(`
+인공 지능(AI)|artificial intelligence (AI)
+로봇 청소기|robot vacuum cleaner
+인공 지능 스피커|AI smart speaker
+자율 주행차|self-driving car
+스리디(3D) 프린터|3D printer
+드론|drone
+가상 현실(VR) 게임|virtual reality (VR) game
+무인 편의점|unmanned convenience store
+모바일 앱|mobile app
+체중계|weighing scale
+공기 청정기|air purifier
+조종하다|to control / operate
+치료하다|to treat / cure
+수집하다|to collect
+분석하다|to analyze
+활용하다|to utilize
+지능형|intelligent / smart
+사물 인터넷(IoT)|Internet of Things (IoT)
+응답하다|to respond
+제어하다|to control
+체험하다|to experience
+작동하다|to operate / function
+끊임없이|constantly / ceaselessly
+발전하다|to develop / advance
+개발하다|to develop / create
+음성|voice / sound
+주목받다|to receive attention
+기대하다|to expect / look forward to
+`);
+const L4=makeLesson(`
+결혼식장|wedding hall
+신랑|groom
+신부|bride
+주례|wedding officiant
+사회자|master of ceremonies / host
+하객|wedding guest
+축의금을 내다|to give congratulatory money
+피로연을 하다|to hold a wedding reception
+폐백을 하다|to perform the traditional wedding ceremony
+장례식장|funeral hall
+빈소|funeral room / mortuary altar
+고인|the deceased
+영정|portrait of the deceased
+조문객|mourner / funeral visitor
+상주|chief mourner
+조문하다|to pay one's respects
+조의금을 내다|to give condolence money
+상을 당하다|to suffer a bereavement
+상복을 입다|to wear mourning clothes
+무덥다|to be hot and humid
+동기|peer / classmate / colleague
+승진하다|to be promoted
+유창하다|to be fluent
+촬영하다|to film / photograph
+과로하다|to overwork
+우울증|depression
+혼인 서약|wedding vows
+축가|congratulatory song
+별세하다|to pass away
+삼가|respectfully / humbly
+명복을 빌다|to pray for the repose of one's soul
+백일잔치|100-day celebration
+돌잔치|first-birthday celebration
+회갑연/환갑잔치|60th-birthday celebration
+고희연/칠순 잔치|70th-birthday celebration
+장례를 추측하다|to infer details about a funeral
+장수를 기원하다|to wish someone a long life
+자리를 빛내다|to grace an occasion
+돌잡이|first-birthday fortune-grabbing ritual
+치르다|to hold / go through
+감격하다|to be deeply moved
+분주하다|to be busy / bustling
+효도|filial duty
+정겹다|to feel warm and friendly
+`);
+const L5=makeLesson(`
+문화유산|cultural heritage
+자연 유산|natural heritage
+무형 유산|intangible heritage
+기록 유산|documentary heritage
+문화재|cultural property
+유적지|historic site
+유물|artifact / relic
+시대|era / period
+궁궐|royal palace
+정상|summit / top
+호수|lake
+사찰|Buddhist temple
+제사|ancestral rite
+무덤|tomb / grave
+화산섬|volcanic island
+성곽|fortress wall
+웅장하다|to be magnificent
+섭취하다|to consume / ingest
+해결하다|to solve
+일출|sunrise
+확산 작용|diffusion process
+우수성|excellence / superiority
+인정받다|to be recognized
+집현전 학자|scholar of the Hall of Worthies
+본뜨다|to model after / imitate
+탐방하다|to explore / visit
+지정하다|to designate
+보존하다|to preserve
+전승하다|to pass down
+가치|value / worth
+조상|ancestor
+후손|descendant
+물려주다|to hand down
+인정하다|to recognize / admit
+묻히다|to be buried
+절대적|absolute
+조각상|statue / sculpture
+진지하다|to be serious
+`);
+const L6=makeLesson(`
+국제 협력 단체가 늘어나다|international cooperation organizations increase
+국제 교류가 활발해지다|international exchange becomes active
+다문화 사회가 되다|to become a multicultural society
+국제 분쟁을 해결하다|to resolve an international dispute
+국제기구에 가입하다|to join an international organization
+외교 관계를 맺다|to establish diplomatic relations
+세계 평화 유지에 힘쓰다|to work to maintain world peace
+문화 교류를 추진하다|to promote cultural exchange
+다국적 기업이 증가하다|multinational companies increase
+해외 지사를 늘리다|to expand overseas branches
+외국어에 능통하다|to be fluent in a foreign language
+해외 봉사 단체에 지원하다|to apply to an overseas volunteer group
+세계 시민 의식|global citizenship
+해외 지사|overseas branch
+신기하다|to be fascinating / amazing
+발 디딜 틈이 없다|to be packed with no room to stand
+해외 파견 근무자|employee assigned overseas
+분야|field / area
+인력|workforce / personnel
+파견하다|to dispatch
+정신없다|to be hectic / distracted
+낯설어하다|to find unfamiliar
+생각을 넓히다|to broaden one's thinking
+체류하다|to stay / reside
+차지하다|to account for / occupy
+비중|proportion / importance
+비율|ratio / percentage
+증가|increase
+저출산|low birth rate
+고령화|population aging
+일손|helping hands / labor
+갈등|conflict
+우려하다|to be concerned
+배려|consideration
+변화|change
+성장|growth
+비자|visa
+도전|challenge
+언어 실력|language ability
+업무|work / duties
+발전|development / progress
+기회|opportunity
+받아들이다|to accept
+`);
+const L7=makeLesson(`
+고열이 나다|to have a high fever
+재채기를 하다|to sneeze
+목이 따끔거리다|to have a scratchy throat
+속이 쓰리다|to have heartburn
+배가 더부룩하다|to feel bloated
+얼굴에 뭐가 나다|to break out on one's face
+어지럽다|to feel dizzy
+다리가 붓다|one's legs swell
+혈압이 높다|to have high blood pressure
+비염|rhinitis
+기관지염|bronchitis
+위염|gastritis
+장염|enteritis
+자극적이다|to be irritating / strongly flavored
+뒷정리|cleaning up afterwards
+예정일|scheduled date / due date
+무리하다|to overdo it
+식품 매장|food section / food store
+전염되다|to be contagious / transmitted
+유통 기한|expiration date
+급성|acute
+섭취하다|to consume / ingest
+성인병|adult disease / lifestyle disease
+충분하다|to be sufficient
+수면|sleep
+금연하다|to quit smoking
+시달리다|to suffer from
+밀접하다|to be closely related
+차지하다|to account for / occupy
+과도하다|to be excessive
+권하다|to recommend / advise
+`);
+const L8=makeLesson(`
+전송하다|to transmit / send
+댓글|comment / reply
+접속하다|to connect / access
+입력하다|to enter / input
+동의하다|to agree / consent
+엄청|extremely / tremendously
+자격증|certificate / qualification
+따다|to obtain / earn
+꾸준히|steadily / consistently
+사고방식|way of thinking / mindset
+악용되다|to be misused
+판단하다|to judge / determine
+입장|position / point of view
+해커|hacker
+진단|diagnosis
+해당되다|to apply / correspond to
+키패드|keypad
+저하되다|to decline / deteriorate
+무기력하다|to be lethargic
+거북목 증후군|text neck syndrome
+시달리다|to suffer from
+의존성|dependency
+익명성|anonymity
+해킹|hacking
+손쉽다|to be easy
+지나치다|to be excessive / go too far
+단절되다|to be disconnected
+사생활|private life / privacy
+노출되다|to be exposed
+유용하다|to be useful
+소홀하다|to neglect / be careless about
+`);
+const L9=makeLesson(`
+넘어지다|to fall down
+미끄러지다|to slip
+물에 빠지다|to fall into water
+떨어지다|to fall / drop
+치이다|to be hit by a vehicle
+베이다|to get cut
+데다|to get burned / scalded
+부러지다|to be broken
+찢어지다|to be torn
+깁스|cast / plaster cast
+목발을 짚다|to use crutches
+꿰매다|to stitch / sew up
+만지다|to touch
+운영되다|to be operated
+지연되다|to be delayed
+자극적|stimulating / irritating
+과다 섭취|excessive intake
+성인병|adult / lifestyle disease
+빙판|icy road / sheet of ice
+화상을 입다|to suffer a burn
+붕대|bandage
+천만다행이다|to be extremely fortunate
+하마터면|almost / nearly
+부딪히다|to bump into / collide
+문병|visiting a sick person
+가해자|offender / perpetrator
+피해자|victim
+부상자|injured person
+사망자|fatality / deceased person
+용의자|suspect
+항의하다|to protest / complain
+침입|intrusion / break-in
+취객|drunken person
+사기|fraud / scam
+절도|theft
+방화|arson
+폭행|assault
+강도|robbery / robber
+뺑소니|hit-and-run
+체포하다|to arrest
+거주자|resident
+혐의를 받다|to be suspected / accused
+잇따르다|to occur one after another
+끈질기다|to be persistent
+수사|investigation
+방화|arson
+대피하다|to evacuate
+번지다|to spread
+신속하다|to be swift / prompt
+`);
+const L10=makeLesson(`
+언어 예절을 지키다|to observe language etiquette
+올바른 언어를 사용하다|to use proper language
+때와 장소에 맞게 말하다|to speak appropriately for the occasion
+표준어를 구사하다|to speak the standard language
+정확하게 발음하다|to pronounce accurately
+적절한 호칭을 쓰다|to use an appropriate title
+비속어|slang / vulgar language
+맞춤법이 틀리다|to have incorrect spelling
+띄어쓰기를 잘못하다|to use incorrect spacing
+발음이 부정확하다|to have inaccurate pronunciation
+억양이 부자연스럽다|to have unnatural intonation
+속담|proverb
+활용|use / application
+신조어|newly coined word
+유행어|buzzword / catchphrase
+단어가 잘 안 떠오르다|to have trouble recalling a word
+모국어|mother tongue
+섞다|to mix
+헷갈리다|to be confused
+사투리를 쓰다|to speak in a dialect
+동문서답하다|to give an irrelevant answer
+의도하다|to intend
+결심하다|to decide / resolve
+거래처|client / business partner
+지루하다|to be boring / tedious
+전혀|not at all / entirely
+말다툼|argument / quarrel
+벌일|to start / engage in
+유창하다|to be fluent
+직설적이다|to be direct / blunt
+격식을 차리다|to observe formalities
+제안|proposal / suggestion
+재치|wit
+현상|phenomenon
+파괴|destruction
+혼란을 일으키다|to cause confusion
+단절|disconnection / severance
+유발하다|to cause / trigger
+무분별하다|to be indiscriminate
+칼럼|column / opinion article
+배경|background
+급변하다|to change rapidly
+반영하다|to reflect
+세대 차이|generation gap
+출현|appearance / emergence
+인정하다|to acknowledge / recognize
+의사소통|communication
+지적하다|to point out
+적절하다|to be appropriate
+미디어|media
+지양하다|to avoid / move away from
+`);
+const L11=makeLesson(`
+국립/공립|national / public
+국가|nation / state
+지방 공공 단체|local public organization
+운영하다|to operate / manage
+대안|alternative
+자율적|autonomous / self-directed
+공교육|public education
+사교육|private education
+보충하다|to supplement
+교육열|enthusiasm for education
+주입식 교육|rote / cramming education
+암기하다|to memorize
+창의 교육|creative education
+인성 교육|character education
+강화되다|to be strengthened
+실망|disappointment
+늘다|to increase
+경쟁|competition
+치열하다|to be fierce
+학력|academic background
+중시하다|to value / emphasize
+세계화|globalization
+유창하다|to be fluent
+유아기|early childhood
+아동기|childhood
+습득력|learning ability
+부작용|side effect
+무분별하다|to be indiscriminate
+검정고시|school qualification exam
+대학 수학 능력 시험(수능)|College Scholastic Ability Test (CSAT)
+재수|repeating a year for the entrance exam
+방과 후 학습|after-school learning
+체험 학습|experiential learning
+선행 학습|advance learning
+평생 학습|lifelong learning
+구성되다|to be composed
+의미|meaning / significance
+무상|free of charge
+수시|early / rolling university admission
+정시|regular university admission
+모집|recruitment / admission intake
+전형|selection process
+조건|condition / requirement
+진학률|rate of advancement to higher education
+`);
+const L12=makeLesson(`
+선거|election
+대선|presidential election
+총선|general election
+지방 선거|local election
+대통령|president
+국회 의원|member of the National Assembly
+교육감|superintendent of education
+시장|mayor
+도지사|provincial governor
+구청장|district mayor
+군수|county governor
+구 의원|district council member
+시 의원|city council member
+군 의원|county council member
+비례 대표|proportional representative
+선거 운동|election campaign
+후보자|candidate
+선거 공약|campaign pledge
+선거 포스터|election poster
+지지하다|to support
+유권자|voter / electorate
+투표소|polling station
+신분|identity / status
+투표용지|ballot paper
+기표소|voting booth
+투표하다|to vote
+투표함에 넣다|to put into the ballot box
+개표하다|to count votes
+지지율이 높다/낮다|to have a high / low approval rating
+득표율이 높다/낮다|to have a high / low vote share
+당선되다|to be elected
+훌륭하다|to be excellent / admirable
+존경하다|to respect
+정치인|politician
+참여|participation
+권리|right
+의무|duty / obligation
+투표권|right to vote
+자료|data / material
+꼼꼼히|carefully / thoroughly
+소중하다|to be precious / valuable
+정당|political party
+(4천)여|approximately (four thousand)
+개표소|vote-counting center
+상황|situation
+막|just / right at that moment
+정각|exactly on the hour
+분주하다|to be busy / bustling
+이르다|to reach / arrive
+시각|time / viewpoint
+발길이 뜸하다|few people visit
+앞서|ahead of / previously
+사전 투표|early voting
+평균|average
+(평균을) 밑돌다|to fall below (the average)
+본인|oneself / the person concerned
+지정되다|to be designated
+챙기다|to make sure to bring / take care of
+도덕성|morality / integrity
+소통 능력|communication ability
+판단력|judgment
+추진력|drive / ability to execute
+행정 경험|administrative experience
+전문성|expertise
+리더십|leadership
+유형|type / category
+민주적|democratic
+합법적|legal / lawful
+강력하다|to be powerful / strong
+정치적|political
+의논하다|to discuss
+협상적|negotiating / compromise-oriented
+원하다|to want
+차기|next / upcoming
+자질|qualification / aptitude
+여론|public opinion
+대상|target / subject
+설문 조사|survey
+갖추다|to possess / be equipped with
+상대적으로|relatively
+선호하다|to prefer
+압도적으로|overwhelmingly
+풍부하다|to be abundant / rich
+리더|leader
+`);
+const L13=makeLesson(`
+환경이 오염되다|the environment becomes polluted
+대기 오염이 발생하다|air pollution occurs
+미세 먼지가 심하다|fine dust pollution is severe
+수질 오염이 심각하다|water pollution is serious
+떼죽음을 당하다|to die in large numbers
+토양 오염을 일으키다|to cause soil pollution
+농약에 중독되다|to be poisoned by pesticides
+배기가스를 줄이다|to reduce exhaust emissions
+차량 2부제를 실시하다|to implement alternate-day driving
+대체 에너지를 개발하다|to develop alternative energy
+농약 사용을 줄이다|to reduce pesticide use
+쓰레기 종량제를 실시하다|to implement volume-based waste fees
+일회용품 사용을 줄이다|to reduce single-use products
+생활 하수|domestic wastewater
+정화|purification
+폐수|industrial wastewater
+무단|without permission / unauthorized
+친환경 세제를 사용하다|to use eco-friendly detergent
+늘리다|to increase
+애쓰다|to make an effort
+논밭|fields and paddies
+뿌리다|to spray / scatter
+아껴 쓰다|to use sparingly
+상하다|to spoil / be damaged
+구급차|ambulance
+예방 주사|vaccination
+입사 시험|employment exam
+비키다|to move aside
+메모하다|to take notes
+냄새가 심하다|to have a strong smell
+증상|symptom
+피부병|skin disease
+헷갈리다|to be confused
+씨|seed
+껍질|peel / shell
+찻잎|tea leaves
+스티커|sticker
+지구 온난화|global warming
+폭우|torrential rain
+폭설|heavy snowfall
+가뭄|drought
+이상 기후|abnormal climate
+세계 곳곳|around the world
+이재민|disaster victim
+아마존|the Amazon
+인류|humankind
+입을 모으다|to speak with one voice
+정부|government
+석유|petroleum / oil
+석탄|coal
+힘쓰다|to strive / make an effort
+`);
+const L14=makeLesson(`
+물가|prices / cost of living
+상승하다|to rise
+하락하다|to fall / decline
+실업률|unemployment rate
+증가하다|to increase
+감소하다|to decrease
+경기|economy / business conditions
+호황|economic boom
+불황|recession
+환율|exchange rate
+오르다|to rise
+내리다|to fall
+소비|consumption
+원재료|raw material
+인상|increase / raise
+변동|fluctuation / change
+부동산|real estate
+급등|sharp rise
+수요|demand
+공급|supply
+침체|stagnation / slump
+농도|concentration
+자제하다|to refrain / exercise restraint
+실명제|real-name system
+숨기다|to hide
+김장철|kimchi-making season
+요인|factor
+비수기|off-season
+옷차림|attire / way of dressing
+유리하다|to be advantageous
+단정하다|to be neat / tidy
+자유분방하다|to be free-spirited
+보수적|conservative
+신뢰감|sense of trust
+적절하다|to be appropriate
+뛰다|to jump / soar
+폭락|crash / sharp fall
+폭등|surge / sharp rise
+`);
+const L15=makeLesson(`
+질서를 지키다|to maintain order
+범죄를 저지르다|to commit a crime
+법/법규를 위반하다|to violate a law / regulation
+범칙금/벌금을 내다|to pay a penalty / fine
+처벌을 받다|to be punished
+불법|illegal / illegality
+신고 전화|reporting hotline
+무단|unauthorized / without permission
+저작권법|copyright law
+주정차 금지|no parking or stopping
+불법 투기 단속|crackdown on illegal dumping
+함부로|carelessly / recklessly
+미처|not yet / before one can
+매출|sales / revenue
+폭설|heavy snowfall
+짐작하다|to guess / estimate
+권리|right
+의무를 다하다|to fulfill one's duty
+강산|rivers and mountains / the land
+벽|wall
+버릇|habit / manners
+응급실|emergency room
+당황하다|to be flustered
+공유|sharing
+명예 훼손죄|defamation
+모욕죄|criminal insult
+경범죄|minor offense
+쓰레기 투기|littering / illegal dumping
+음주 소란|drunken disorder
+인근 소란|neighborhood disturbance
+무단 침입|trespassing
+범죄|crime
+검거율|arrest / clearance rate
+살인|murder
+강도|robbery
+강간|rape
+절도|theft
+폭력|violence
+대수롭지 않다|to be no big deal
+지속적|continuous / persistent
+성숙하다|to be mature
+시민 의식|civic consciousness
+`);
+const L16=makeLesson(`
+막막하다|to feel helpless / at a loss
+갈등을 겪다|to experience conflict
+차별 대우를 당하다|to suffer discriminatory treatment
+극복하다|to overcome
+법에 호소하다|to appeal to the law
+불의에 타협하다|to compromise with injustice
+불치병|incurable disease
+멸종하다|to become extinct
+사라지다|to disappear
+영주권|permanent residency
+개업|opening a business
+수료식|completion ceremony
+소감|impression / reflection
+영광|honor / glory
+비결|secret / key to success
+마음먹다|to make up one's mind
+꿈|dream
+전도사|evangelist / advocate
+달려가다|to run toward / rush to
+끊임없이|constantly / ceaselessly
+자기 개발|self-development
+열정을 쏟다|to pour one's passion into
+고난을 이기다|to overcome hardship
+모시다|to serve / accompany respectfully
+새내기|newcomer / freshman
+간호조무사|nursing assistant
+직후|immediately after
+나날|day by day
+`);
+const LESSONS=[L1,L2,L3,L4,L5,L6,L7,L8,L9,L10,L11,L12,L13,L14,L15,L16];let active=L1,activeName="Lesson 1",current=[];
+const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+function renderTable(){const term=$("search").value.trim().toLowerCase(),visible=term?active.filter(w=>[w.ko,w.en].some(v=>v.toLowerCase().includes(term))):active;$("title").textContent=`${activeName} — Vocabulary`;$("count").textContent=term?`${visible.length} of ${active.length} words`:`${active.length} words`;$("body").innerHTML=visible.map((w,i)=>`<tr><td>${i+1}</td><td class="korean">${esc(w.ko)}</td><td>${esc(w.en)}</td></tr>`).join("")}
+function shuffle(a){a=[...a];for(let i=a.length-1;i;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}function options(word,key){return shuffle([word,...shuffle(active.filter(x=>x[key]!==word[key])).slice(0,3)]).map(x=>x[key])}
+function buildQuiz(){$("score").style.display="none";const mode=$("amount").value,n=mode==="all"?active.length:Math.min(+mode,active.length);current=shuffle(active).slice(0,n).map((w,id)=>{const dir=Math.random()<.5?"EN_TO_KO":"KO_TO_EN",key=dir==="EN_TO_KO"?"ko":"en";return{id,dir,q:dir==="EN_TO_KO"?w.en:w.ko,correct:w[key],options:options(w,key)}});$("quiz").innerHTML=current.map((q,i)=>`<div class="q"><div><b>${i+1}.</b> ${esc(q.q)} <span class="pill">${q.dir==="EN_TO_KO"?"English → Korean":"Korean → English"}</span></div><div class="opts">${q.options.map(o=>`<label><input type="radio" name="q_${q.id}" value="${esc(o)}"> ${esc(o)}</label>`).join("")}</div><div id="fb_${q.id}" class="small" style="margin-top:7px"></div></div>`).join("")}
+function submitQuiz(){let right=0;current.forEach(q=>{const chosen=document.querySelector(`input[name="q_${q.id}"]:checked`),fb=$(`fb_${q.id}`);fb.style.padding="6px";fb.style.borderRadius="8px";if(chosen&&chosen.value===q.correct){right++;fb.className="small ok";fb.textContent="Correct"}else{fb.className="small bad";fb.textContent=`${chosen?"Wrong":"No answer"}. Correct: ${q.correct}`}});$("score").style.display="block";$("score").innerHTML=`<b>Score:</b> ${right} / ${current.length}`;$("score").scrollIntoView({behavior:"smooth",block:"center"})}
+document.querySelectorAll("[data-key]").forEach(btn=>btn.addEventListener("click",()=>{const key=btn.dataset.key;active=key==="all"?LESSONS.flat():LESSONS[+key-1];activeName=key==="all"?"All Lessons 1–16":`Lesson ${key}`;document.querySelectorAll("[data-key]").forEach(b=>b.classList.remove("active"));btn.classList.add("active");$("search").value="";renderTable();buildQuiz();window.scrollTo({top:0,behavior:"smooth"})}));$("search").addEventListener("input",renderTable);$("new").addEventListener("click",buildQuiz);$("submit").addEventListener("click",submitQuiz);$("total").textContent=`${LESSONS.flat().length} words`;renderTable();buildQuiz();
+</script></body></html>
