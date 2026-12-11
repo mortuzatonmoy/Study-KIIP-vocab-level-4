@@ -791,7 +791,7 @@ function submitQuiz(){let right=0;current.forEach(q=>{const chosen=document.quer
 document.querySelectorAll("[data-key]").forEach(btn=>btn.addEventListener("click",()=>{const key=btn.dataset.key;active=key==="all"?LESSONS.flat():LESSONS[+key-1];activeName=key==="all"?"All Lessons 1–16":`Lesson ${key}`;document.querySelectorAll("[data-key]").forEach(b=>b.classList.remove("active"));btn.classList.add("active");$("search").value="";renderTable();buildQuiz();window.scrollTo({top:0,behavior:"smooth"})}));$("search").addEventListener("input",renderTable);$("new").addEventListener("click",buildQuiz);$("submit").addEventListener("click",submitQuiz);$("total").textContent=`${LESSONS.flat().length} words`;renderTable();buildQuiz();
 </script>
 <script>
-(()=>{const S=10,PASS=0.8,$$=id=>document.getElementById(id);
+(()=>{const S=10,PASS=1,$$=id=>document.getElementById(id);
 let words=[],key="1",st,qs=[];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
